@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 # ╔══════════════════════════════════════════════════════════════════╗
@@ -8,11 +8,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "askput"
-version = "0.1.5"
+dynamic = ["version"]
 description = "Simple and safe console input validation for Python"
 readme = "README.md"
-requires-python = ">=3.8"
-license = { text = "MIT" }
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
 
 # ─────────────────────────────────────────────────────────────────────
 # Author Information
@@ -49,14 +50,14 @@ classifiers = [
     "Intended Audience :: Education",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
     "Environment :: Console",
 ]
@@ -91,15 +92,17 @@ Changelog = "https://github.com/1-basil/askput/releases"
 [tool.setuptools]
 packages = ["askput"]
 
+[tool.setuptools.dynamic]
+version = { attr = "askput.__version__" }
+
 [tool.setuptools.package-data]
 askput = ["py.typed"]
 
 [tool.black]
 line-length = 88
-target-version = ["py38", "py39", "py310", "py311", "py312"]
+target-version = ["py39"]
 
 [tool.mypy]
-python_version = "3.8"
 warn_return_any = true
 warn_unused_configs = true
 
